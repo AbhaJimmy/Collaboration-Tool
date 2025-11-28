@@ -1,0 +1,355 @@
+<!-- NEW CODE -->
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Real-Time Collaboration Tool</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>Collaborative Editor</h1>
+            <div class="user-info">
+                <input type="text" id="usernameInput" placeholder="Enter your name" maxlength="20">
+                <input type="text" id="documentIdInput" placeholder="Document ID (leave empty for new)">
+                <button id="joinBtn">Join Document</button>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <aside class="sidebar">
+                <div class="users-section">
+                    <h3>Online Users</h3>
+                    <ul id="usersList"></ul>
+                </div>
+                <div class="document-info">
+                    <h3>Document Info</h3>
+                    <p id="documentIdDisplay">Document: Not joined</p>
+                    <button id="saveBtn">Save Document</button>
+                </div>
+            </aside>
+
+            <main class="editor-section">
+                <div class="editor-toolbar">
+                    <button id="boldBtn" title="Bold">B</button>
+                    <button id="italicBtn" title="Italic">I</button>
+                    <button id="underlineBtn" title="Underline">U</button>
+                    <select id="fontSize">
+                        <option value="12">12px</option>
+                        <option value="14">14px</option>
+                        <option value="16" selected>16px</option>
+                        <option value="18">18px</option>
+                        <option value="20">20px</option>
+                    </select>
+                </div>
+                <div 
+                    id="editor" 
+                    contenteditable="true" 
+                    class="editor"
+                    placeholder="Start typing here... Collaborate in real-time!"
+                ></div>
+            </main>
+        </div>
+
+        <div class="status-bar">
+            <span id="connectionStatus">Disconnected</span>
+            <span id="userCount">0 users online</span>
+        </div>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
+<!-- OLD CODE -->
+<!-- <!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CollabSync - Real-Time Collaboration</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="./style.css">
+
+  </head>
+  <body>
+    <div class="app-container"> -->
+       <!-- Left Sidebar  -->
+      <!-- <div class="sidebar">
+        <div class="sidebar-header">
+          <div class="logo">
+            <i class="fas fa-users logo-icon"></i>
+            <div class="logo-text">CollabSync</div>
+          </div>
+          <input
+            type="text"
+            class="document-title"
+            value="Project Proposal Document"
+            placeholder="Document title"
+          />
+        </div>
+
+        <div class="collaborators-section">
+          <div class="section-title">Collaborators</div>
+          <ul class="collaborators-list">
+            <li class="collaborator">
+              <div class="user-avatar">
+                JS
+                <div class="online-status"></div>
+              </div>
+              <div class="user-info">
+                <div class="user-name">John Smith</div>
+                <div class="user-role">Owner</div>
+              </div>
+            </li>
+            <li class="collaborator">
+              <div class="user-avatar">
+                SD
+                <div class="online-status"></div>
+              </div>
+              <div class="user-info">
+                <div class="user-name">Sarah Davis</div>
+                <div class="user-role">Editor</div>
+              </div>
+            </li>
+            <li class="collaborator">
+              <div class="user-avatar">
+                MJ
+                <div class="online-status"></div>
+              </div>
+              <div class="user-info">
+                <div class="user-name">Mike Johnson</div>
+                <div class="user-role">Commenter</div>
+              </div>
+            </li>
+            <li class="collaborator">
+              <div class="user-avatar">
+                EW
+                <div
+                  class="online-status"
+                  style="background: var(--gray)"
+                ></div>
+              </div>
+              <div class="user-info">
+                <div class="user-name">Emily Wilson</div>
+                <div class="user-role">Viewer</div>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="sidebar-actions">
+          <button class="action-btn">
+            <i class="fas fa-history"></i>
+            Version History
+          </button>
+          <button class="action-btn">
+            <i class="fas fa-download"></i>
+            Download Copy
+          </button>
+          <button class="action-btn">
+            <i class="fas fa-cog"></i>
+            Settings
+          </button>
+        </div>
+      </div> -->
+
+      <!-- Main Content -->
+      <!-- <div class="main-content"> -->
+        <!-- Top Toolbar -->
+        <!-- <div class="toolbar">
+          <div class="left-tools">
+            <button class="tool-btn">
+              <i class="fas fa-bars"></i>
+            </button>
+            <button class="tool-btn">
+              <i class="fas fa-undo"></i>
+            </button>
+            <button class="tool-btn">
+              <i class="fas fa-redo"></i>
+            </button>
+          </div>
+
+          <div class="center-tools">
+            <div class="format-tools">
+              <select class="format-btn">
+                <option>Normal text</option>
+                <option>Title</option>
+                <option>Heading 1</option>
+                <option>Heading 2</option>
+                <option>Subtitle</option>
+              </select>
+              <button class="format-btn">
+                <i class="fas fa-bold"></i>
+              </button>
+              <button class="format-btn">
+                <i class="fas fa-italic"></i>
+              </button>
+              <button class="format-btn">
+                <i class="fas fa-underline"></i>
+              </button>
+              <button class="format-btn">
+                <i class="fas fa-list-ul"></i>
+              </button>
+              <button class="format-btn">
+                <i class="fas fa-list-ol"></i>
+              </button>
+              <button class="format-btn">
+                <i class="fas fa-link"></i>
+              </button>
+              <button class="format-btn">
+                <i class="fas fa-comment"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="right-tools">
+            <button class="tool-btn">
+              <i class="fas fa-search"></i>
+            </button>
+            <button class="tool-btn">
+              <i class="fas fa-print"></i>
+            </button>
+            <button class="share-btn">
+              <i class="fas fa-share"></i>
+              Share
+            </button>
+          </div>
+        </div> -->
+
+        <!-- Editor Area -->
+        <!-- <div class="editor-container">
+          <div class="editor-header">
+            <div class="document-info">
+              <i class="fas fa-file-alt document-icon"></i>
+              <div class="document-meta">
+                <h1>Project Proposal Document</h1>
+                <div class="document-status">Last edited 2 minutes ago</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="editor">
+            <div class="editor-content" contenteditable="true">
+              <h1>Project Proposal: Q4 Marketing Initiative</h1>
+              <p>
+                This document outlines the proposed marketing strategy for Q4
+                2023, focusing on customer acquisition and brand awareness.
+              </p>
+
+              <h2>Executive Summary</h2>
+              <p>
+                The Q4 initiative aims to increase market share by 15% through
+                targeted digital campaigns and strategic partnerships. We
+                anticipate a 25% growth in qualified leads and a 30% increase in
+                brand recognition.
+              </p>
+
+              <h2>Target Audience</h2>
+              <p>
+                Our primary focus will be on professionals aged 25-45 in the
+                technology sector, with secondary targeting towards small
+                business owners in urban areas.
+              </p>
+
+              <h2>Proposed Channels</h2>
+              <p>• Social Media Marketing (LinkedIn, Twitter)</p>
+              <p>• Content Marketing (Blog, Whitepapers)</p>
+              <p>• Email Campaigns</p>
+              <p>• Webinars and Virtual Events</p>
+            </div>
+          </div> -->
+
+          <!-- Presence Indicators -->
+          <!-- <div class="presence-indicators">
+            <div class="presence-avatar" title="Sarah Davis">
+              SD
+              <div class="presence-cursor"></div>
+            </div>
+            <div class="presence-avatar" title="Mike Johnson">
+              MJ
+              <div class="presence-cursor active"></div>
+            </div>
+          </div> -->
+
+          <!-- Typing Indicator -->
+          <!-- <div class="typing-indicator">
+            <div class="typing-dots">
+              <div class="typing-dot"></div>
+              <div class="typing-dot"></div>
+              <div class="typing-dot"></div>
+            </div>
+            Sarah is typing...
+          </div>
+        </div>
+      </div> -->
+
+      <!-- Comments Sidebar -->
+      <!-- <div class="comments-sidebar">
+        <div class="comments-header">
+          <div class="comments-title">Comments</div>
+          <button class="tool-btn">
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+
+        <div class="comments-list">
+          <div class="comment">
+            <div class="comment-header">
+              <div class="comment-avatar">SD</div>
+              <div class="comment-author">Sarah Davis</div>
+              <div class="comment-time">2 minutes ago</div>
+            </div>
+            <div class="comment-text">
+              Should we also consider TikTok for reaching younger demographics?
+              The engagement rates there have been impressive.
+            </div>
+          </div>
+
+          <div class="comment">
+            <div class="comment-header">
+              <div class="comment-avatar">MJ</div>
+              <div class="comment-author">Mike Johnson</div>
+              <div class="comment-time">5 minutes ago</div>
+            </div>
+            <div class="comment-text">
+              Great start! I suggest we add a section about budget allocation
+              for each channel. Also, have we considered influencer
+              partnerships?
+            </div>
+          </div>
+
+          <div class="comment">
+            <div class="comment-header">
+              <div class="comment-avatar">JS</div>
+              <div class="comment-author">John Smith</div>
+              <div class="comment-time">10 minutes ago</div>
+            </div>
+            <div class="comment-text">
+              Let's make sure we include KPIs for each channel so we can measure
+              success effectively. Also, timeline for implementation?
+            </div>
+          </div>
+        </div>
+
+        <div class="comment-input">
+          <textarea
+            class="comment-field"
+            placeholder="Add a comment..."
+          ></textarea>
+          <div class="comment-actions">
+            <button class="cancel-btn">Cancel</button>
+            <button class="comment-btn">Comment</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script src="./script.js"></script>
+  </body>
+</html> -->
